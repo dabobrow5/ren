@@ -334,3 +334,30 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 .fullquote summary::after{content:"";width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .fullquote[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .fullquote p{font:italic 400 17px/1.7 Lora,serif;margin:12px 0 0;padding:20px 24px;border-radius:14px;background:rgba(34,24,36,.72);color:#FFF7EC}
+
+/* Our story, chunked (Dave, 5 Dec): a jump-to index and chapters that open and close.
+   Real <details>, so it works with no script, by keyboard, and with find-in-page. */
+.jump{max-width:680px;margin:0 auto;padding:0 0 8px}
+.jump h2{font:800 12px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-rel);margin:0 0 12px;text-align:left}
+.jump .grp{font:700 13px Nunito,sans-serif;color:var(--ink3);margin:14px 0 8px}
+.jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-day);background:rgba(255,255,255,.65);color:var(--ink);text-decoration:none;font:600 15px Nunito,sans-serif}
+.jump a:hover{border-color:var(--violet)}
+.jump a:focus-visible,.panel>summary:focus-visible,.openall:focus-visible{outline:2px solid var(--violet-deep);outline-offset:3px}
+.openall{margin:18px 0 0;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--violet-rel);background:transparent;color:var(--violet-deep);font:700 14px Nunito,sans-serif;cursor:pointer}
+.panels{max-width:680px;margin:0 auto}
+.panel{border-top:1px solid var(--line-day);scroll-margin-top:84px}
+.panel:last-child{border-bottom:1px solid var(--line-day)}
+.panel>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 28px;column-gap:16px;padding:24px 4px;border-radius:12px}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary>*{grid-column:1}
+.panel>summary::after{content:"";grid-column:2;grid-row:1/4;align-self:center;justify-self:center;width:9px;height:9px;border-right:2px solid var(--violet-deep);border-bottom:2px solid var(--violet-deep);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.panel[open]>summary::after{transform:rotate(-135deg) translateY(-3px)}
+.panel>summary:hover h2{color:var(--violet-deep)}
+.chapter .panel>summary h2{margin:6px 0 0;font-size:clamp(26px,3.4vw,36px)}
+.panel>summary .teaser{margin-top:6px;font:400 15px/1.5 Nunito,sans-serif;color:var(--ink3)}
+.panel[open]>summary .teaser{display:none}
+.panel-body{padding:0 4px 30px}
+@media (prefers-reduced-motion:no-preference){.panel[open] .panel-body{animation:panelIn .35s ease}}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel>summary::after{transition:none}}
