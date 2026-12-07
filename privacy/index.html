@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>/* Global Privacy Control: a visitor who has asked not to be tracked gets no tag. */
+if(!navigator.globalPrivacyControl)(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -187,12 +188,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           since 7 Nov 2026 (FUNCTIONS_DEPLOYS.md). Not end-to-end, and it says so.
         - third-party AI: anthropic/client.ts is the only Anthropic caller; voice/elevenlabs.ts calls
           text-to-speech only (Ren's own words). App Review 5.1.2(i).
-        - Apple Health: RenWatch/RenWatchBreath.swift (Mindful Minutes, the only Health use in the
-          App Store build). Heart rate is not read in 5.5: the Watch's heart session
-          (RenWatchHeartSession.swift) starts only when the phone calls startWatchApp, and
-          RenWatchBridge.startHeartOnWrist compiles that call only under REN_HEART, which the
-          App Store Release configuration does not set. Restore the heart-rate sentence in the
-          same commit that ships heart rate. App Review 5.1.3.
+        - Apple Health (6.0, 6 Dec 2026): Release sets REN_HEART. iPhone reads only the kinds the person
+          turns on in Body and breath (ios/Ren/Ren/RenHeartData.swift, RenHeartConsent); the Watch reads
+          heart rate only during a practice the phone starts (RenWatchHeartSession.swift, workout
+          discarded) and writes Mindful Minutes (RenWatchBreath.swift). The daily summary is sealed and
+          kept 90 days (functions/src/body/store.ts, model.ts RETENTION_DAYS); only sleep and movement
+          reach a conversation, behind "Ren may mention these" (body/forConversation.ts). App Review 5.1.3.
         - invitee emails: h2h_invites.targetEmail and beacon_groups.invitedEmails; never emailed,
           only matched to an existing account for a notification; removed by account/deleteAccount.ts.
         - usage meter: metering/meter.ts, counts only; read by the operator usage report (Analytics).
@@ -214,7 +215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           Both names refer to the same business, called &ldquo;we&rdquo; and &ldquo;us&rdquo; here.
         </p>
         <p style="font-size:0.95rem">
-          <strong>Last updated 20 November 2026.</strong>
+          <strong>Last updated 6 December 2026.</strong>
         </p>
       </section>
 
@@ -272,6 +273,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             Journey, and what you tell Ren while preparing for or reflecting on a Heart-to-Heart. If
             you photograph a handwritten journal page, the photo is read so its words can be saved;
             the photo itself is not kept. Used so Ren can answer you and remember you.</li>
+          <li><strong>Apple Health.</strong> Only if you turn it on, in Body and breath on your You
+            page, and only the kinds you choose. Ren on your iPhone can then read your sleep, exercise
+            minutes, resting heart rate, the time between your heartbeats overnight, and your heart
+            rate during a breathing practice you start. Ren on your Apple Watch reads your heart rate
+            only during a breathing practice you start and sends it to Ren on your iPhone; it adds the
+            minutes of the practice to <strong>Mindful Minutes</strong> in Apple Health, and never
+            saves the practice as a workout. Ren on your iPhone never writes to Apple Health. Your
+            breathing practices stay on your iPhone, sealed for you. A daily summary of only what you
+            turned on is sent to us, encrypted under your account&rsquo;s own key, so Ren can describe
+            how your days are going; each day is deleted after 90 days. Your sleep and movement, never
+            your heart, become part of a conversation with Ren, and so reach Anthropic, only if you
+            also turn on &ldquo;Ren may mention these&rdquo;. Your health data is never sold, never
+            used for advertising, marketing, or data mining, never shared with anyone else, and never
+            stored in iCloud. You can turn any of it off, and delete what was kept, in Body and
+            breath, the Health app, or your Watch&rsquo;s settings.</li>
           <li><strong>Ren&rsquo;s understanding of how you are.</strong> Gentle reads of your
             wellbeing, drawn by the system from what you share, so Ren can meet you where you are and
             notice when something is hard. See &ldquo;Your health information&rdquo; below.</li>
@@ -312,7 +328,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             network address and browser type it came from, to keep the form free of spam. Used only to invite you.</li>
         </ul>
         <p>
-          There is no advertising identifier, no tracking across other apps or websites, no data
+          Inside Ren there is no advertising identifier, no tracking across other apps or websites, no data
           broker, and no advertising or marketing analytics. Crash reports, described above, are the
           only diagnostics that leave the app on their own.
         </p>
@@ -321,13 +337,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <section>
         <h2>What stays on your devices</h2>
         <ul>
-          <li><strong>Apple Health.</strong> Only if you allow it. Ren on your Apple Watch adds the
-            minutes of a breathing practice to <strong>Mindful Minutes</strong> in Apple Health.
-            That is all Ren does with Apple Health in this version: Ren does not read your heart
-            rate, and Ren on your iPhone neither reads from nor writes to Apple Health. Your health
-            data from Apple Health is never sent to us, never disclosed to anyone else, never used
-            for advertising, marketing, or data mining, and never stored in iCloud. You can turn
-            this off at any time in the Health app or your Watch&rsquo;s settings.</li>
           <li><strong>Your calendar.</strong> If you allow it, the nightstand shows the next thing
             you have. It is read on your phone and never sent to us.</li>
           <li><strong>Your voice.</strong> When you speak to Ren instead of typing, your iPhone turns
@@ -357,6 +366,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             a Heart-to-Heart, your replies to Ren&rsquo;s texts, the first words of a Spark (for its
             title), words you have written when you switch Ren&rsquo;s language, and the context Ren
             holds about you, such as your name and what Ren remembers, so it can answer in context.
+            If you turn on &ldquo;Ren may mention these&rdquo; in Body and breath, it also receives a
+            few words about your recent sleep and movement when you talk about them. Never your heart.
             Under its commercial terms Anthropic may not train its AI on any of it, and keeps it only
             for a limited time under its own retention policy.</li>
           <li><strong>ElevenLabs</strong> turns Ren&rsquo;s replies into Ren&rsquo;s spoken voice. It
@@ -409,8 +420,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><strong>Why we collect it:</strong> only so Ren can respond to you, remember you, and
             offer crisis resources when something serious surfaces.</li>
-          <li><strong>Where it comes from:</strong> only from you, through what you share in Ren.
-            Nothing from Apple Health is part of it.</li>
+          <li><strong>Where it comes from:</strong> only from you, through what you share in Ren
+            and, if you turn it on, the Apple Health summary described above.</li>
           <li><strong>Who receives it:</strong> only the companies named above, to provide Ren to
             you. Never sold, never used for advertising, marketing, or data mining, and never shared
             with other people using Ren unless you send it to them yourself.</li>
@@ -544,6 +555,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </section>
 
       <section>
+        <h2>Our website</h2>
+        <p>
+          renishere.com uses Google&rsquo;s tag (Google Tag Manager with Google Ads) to measure whether
+          our ads bring people to the site. Google may set cookies and see visits to our pages, under
+          Google&rsquo;s own privacy policy. It is never in the Ren app and never sees what you share
+          with Ren. If your browser sends Global Privacy Control, the tag doesn&rsquo;t load.
+        </p>
+      </section>
+
+      <section>
         <h2>Changes</h2>
         <p>
           If this policy changes in a way that matters, we will tell you in Ren before the change
@@ -568,7 +589,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </section>
 
       <footer>
-        Last updated 20 November 2026 &middot; Ren by Light Alchemy Labs<br />
+        Last updated 6 December 2026 &middot; Ren by Light Alchemy Labs<br />
         &copy; 2026 Light Alchemy Ventures LLC, trading as Light Alchemy Labs &middot; All Rights Reserved &middot; Patent Pending
       </footer>
     </main>
