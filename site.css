@@ -94,6 +94,8 @@ cite.by{display:block;margin-top:14px;font:800 12px Nunito;letter-spacing:.14em;
 @media (max-width:760px){.founder{grid-template-columns:1fr;text-align:center}.founder img{margin:0 auto}}
 .founder img{width:240px;aspect-ratio:1;object-fit:cover;border-radius:24px}
 .founder p{font:400 18px/1.7 Lora,serif}
+/* home: the words without the photo (Dave, 15 Dec 2026); the story page keeps it */
+.founder.solo{grid-template-columns:1fr;max-width:760px;text-align:center}
 .sig{font:italic 500 30px 'Cormorant Garamond',serif;color:var(--violet-deep)}
 
 /* feature page body */
