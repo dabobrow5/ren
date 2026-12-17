@@ -404,7 +404,9 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 /* W4 Pocket and desk */
 .ipair .stage{max-width:1080px;margin:40px auto 0;display:flex;align-items:flex-end;justify-content:center;gap:0}
 .ipair .ipad{flex:0 1 760px}
-.ipair .phone{flex:0 0 200px;margin-right:-60px;z-index:2;transform:translateY(30px)}
+.ipair .phone{flex:0 0 200px;margin-right:28px;z-index:2;transform:translateY(30px)}
+/* The film is 16:9 with its words on the left: show all of it, and keep the phone off it (Dave, 16 Dec: "the text is behind the phone"). */
+.ipair .ipad video{aspect-ratio:16/9;object-fit:contain}
 .ipair .film-tag{position:absolute;left:24px;top:24px;font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(20,16,12,.55);border-radius:999px;padding:6px 12px}
 .ipair .lines{max-width:680px;margin:64px auto 0;text-align:center}
 .ipair .three{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:18px;font:700 14px Nunito;color:var(--violet-deep)}
