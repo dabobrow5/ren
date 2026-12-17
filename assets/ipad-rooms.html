@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ren on iPad</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14100C;--dusk:#2C2135;--paper:#F6EEDC;--ink:#1A0F08;--ink2:#3D2A18;--ink3:#6B4E35;
+  --violet:#B890CC;--violet-rel:#A46FB8;--violet-deep:#7848A0;--gold-lt:#E2C45E;--teal:#5b8fb0;
+  --on-night:rgba(246,238,220,.74);--app:#F8F6F1;--app-line:#e7e2da;--ren:#E4D3EC;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.55 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.note{max-width:880px;margin:0 auto;padding:18px 16px 0;color:var(--on-night);font-size:13px}
+.note b{color:var(--paper)}
+section.rooms{background:radial-gradient(ellipse at 30% 10%,var(--dusk) 0%,var(--night) 62%);padding:72px 16px 96px}
+.head{max-width:720px;margin:0 auto 30px;text-align:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font:800 12px Nunito;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-lt)}
+h2{font:500 clamp(32px,5vw,52px)/1.1 "Cormorant Garamond",serif;margin:14px 0 10px;color:var(--paper)}
+.head p{margin:0;color:var(--on-night);font-size:17px}
+
+.tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 26px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font:700 14px Nunito;letter-spacing:.02em;color:var(--on-night);padding:9px 16px;border-radius:999px;border:1px solid rgba(246,238,220,.14);position:relative;overflow:hidden;transition:color .5s,background .5s,border-color .5s}
+.tabs button[aria-selected="true"]{color:var(--night);background:var(--paper);border-color:var(--paper)}
+.tabs button:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.tabs .fill{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--violet-rel);transform:scaleX(0);transform-origin:left;opacity:.8}
+
+.ipad{position:relative;max-width:1000px;margin:0 auto;border-radius:34px;background:#0b0907;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.06)}
+.screen{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--app);color:var(--ink)}
+.room{position:absolute;inset:0;zoom:var(--z,1);background:var(--app);opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.room.on{opacity:1;visibility:visible;z-index:2;transition:opacity .6s ease .2s}
+.room.leaving{opacity:0;visibility:visible;z-index:1;transition:opacity .3s ease}
+.room.instant,.room.instant *{transition:none!important}
+.bar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--app-line);font-size:13px;color:var(--ink3);background:#fbfaf7;position:relative;z-index:3}
+.bar .t{font:500 17px Lora,serif;color:var(--ink);text-align:center}
+.bar .t small{display:block;font:italic 11px Lora,serif;color:var(--ink3);margin-top:-2px}
+.pill{all:unset;white-space:nowrap;cursor:pointer;font:700 13px Nunito;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;transition:opacity .6s,transform .6s}
+.pill:focus-visible{outline:2px solid var(--violet-rel);outline-offset:3px}
+.hide{opacity:0;pointer-events:none;transform:translateY(6px)}
+
+/* Write */
+.write .area{position:absolute;inset:46px 0 0 0;display:flex}
+.write .page{position:relative;flex:1;background:repeating-linear-gradient(#eef0f0 0 51px,#dfe3e4 51px 52px);background-color:#eef0f0;transition:flex .9s cubic-bezier(.5,0,.2,1),margin .9s,border-radius .9s,box-shadow .9s;overflow:hidden;touch-action:none}
+.write{--L:80px;--T:156px;--s:.46}
+.write .lines{position:absolute;left:var(--L);top:var(--T);font:600 50px/52px Caveat,cursive;color:#1d1d1f;transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.2,1),top .9s,left .9s;pointer-events:none}
+.write .ln{display:block;white-space:nowrap;clip-path:inset(0 100% 0 0);transition:clip-path var(--d,1.5s) linear;position:relative;width:max-content}
+.write .ln.done{clip-path:inset(-4px -4px -4px -4px)}
+.write .ln::after{content:"";position:absolute;inset:6px -6px;border-radius:8px;background:rgba(164,111,184,.22);opacity:0;transition:opacity .5s}
+.write .ln.read::after{opacity:1}
+.write .nib{position:absolute;width:10px;height:10px;border-radius:50%;background:#1d1d1f;box-shadow:0 0 0 5px rgba(29,29,31,.08);opacity:0;transition:opacity .4s;pointer-events:none}
+.write canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.write .hint{position:absolute;left:10%;bottom:30px;font:italic 16px Lora,serif;color:var(--ink3);transition:opacity .6s;pointer-events:none}
+.write .entry{flex:0 0 0;overflow:hidden;background:#fff;transition:flex .9s cubic-bezier(.5,0,.2,1);border-left:1px solid var(--app-line)}
+.write .entry .in{padding:28px 30px 0;min-width:320px}
+.write .entry small{font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-deep)}
+.write .entry h4{font:500 24px Lora,serif;margin:6px 0 14px}
+.write .entry p{font:400 20px/1.6 Lora,serif;margin:0;color:var(--ink)}
+.write .entry p i{font-style:normal;display:inline-block;opacity:0;filter:blur(5px);transform:translateY(5px);transition:opacity .55s,filter .7s,transform .7s}
+.write .entry p i.shown{opacity:1;filter:none;transform:none}
+.write.became .page{flex:0 0 36%;margin:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.write.became .lines{transform:scale(var(--s));left:calc(var(--L) * var(--s));top:calc(var(--T) * var(--s))}
+.write.became canvas{transform:scale(var(--s))}
+.write.became .entry{flex:1}
+.write.became .hint{opacity:0}
+.morph{position:absolute;z-index:6;white-space:nowrap;pointer-events:none;color:var(--ink);transition:left 1.05s cubic-bezier(.5,0,.2,1),top 1.05s cubic-bezier(.5,0,.2,1),font-size 1.05s,opacity .35s}
+.write .ask{position:absolute;left:50%;bottom:26px;transform:translate(-50%,10px);background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:16px 18px;display:flex;gap:16px;align-items:center;opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;width:max-content;max-width:92%;z-index:5}
+.write .ask.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.write .ask span{font:500 17px Lora,serif}
+.write .ask .pill{background:#e9e6e1;color:var(--ink)}
+.write .ask.kept span{color:var(--ink3)}
+
+/* Beside */
+.beside .area{position:absolute;inset:46px 0 0 0;display:grid;grid-template-columns:1.15fr 1fr}
+.chat{padding:24px 22px;display:flex;flex-direction:column;gap:13px;overflow:hidden;scroll-behavior:smooth;border-right:1px solid var(--app-line);position:relative}
+.msg{max-width:84%;padding:12px 15px;border-radius:16px;font-size:17px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+.msg.show{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:#fff;border:1px solid var(--app-line)}
+.msg.ren{align-self:flex-start;background:var(--ren)}
+.msg[hidden]{display:none}
+.carry{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:9px;font:700 13px Nunito;color:var(--violet-deep);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.6);opacity:0;transition:opacity .6s,box-shadow .6s}
+.carry.show{opacity:1}.carry.glow{box-shadow:0 0 0 6px rgba(164,111,184,.22)}
+.carry:focus-visible{outline:2px solid var(--violet-deep)}
+.chips{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s;pointer-events:none}
+.chips.show{opacity:1;transform:none;pointer-events:auto}
+.chips[hidden]{display:none}
+.chips small{font:700 12px Nunito;color:var(--ink3);letter-spacing:.04em}
+.chips button{all:unset;cursor:pointer;max-width:330px;text-align:left;padding:10px 14px;border-radius:16px;border:1.5px dashed rgba(120,72,160,.45);background:rgba(255,255,255,.7);font-size:16px;line-height:1.45;transition:background .3s,border-color .3s}
+.chips button:hover,.chips button:focus-visible{background:#fff;border-color:var(--violet-deep);outline:none}
+.typing{align-self:flex-start;background:var(--ren);border-radius:16px;padding:13px 15px;display:none;gap:5px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--violet-deep);opacity:.4;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{opacity:1}}
+.jr{padding:26px 26px;background:#fff}
+.jr small{font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-deep)}
+.jr h4{font:500 23px Lora,serif;margin:6px 0 12px}
+.jr p{font:400 18px/1.6 Lora,serif;margin:0}
+.jr .carried{margin-top:18px;padding-left:14px;border-left:3px solid var(--violet-rel);font:italic 18px/1.55 Lora,serif;color:var(--ink2);opacity:0;transition:opacity .6s}
+.jr .carried:empty{display:none}
+.flying{position:absolute;z-index:5;background:var(--ren);border-radius:12px;padding:8px 12px;font:italic 16px/1.5 Lora,serif;color:var(--ink2);pointer-events:none;transition:left 1.3s cubic-bezier(.5,0,.2,1),top 1.3s cubic-bezier(.5,0,.2,1),width 1.3s,opacity .5s,background .9s;box-shadow:0 12px 30px rgba(120,72,160,.25)}
+
+/* Your year */
+.year .area{position:absolute;inset:46px 0 0 0;padding:18px 20px 16px;display:grid;grid-template-columns:1.7fr 1fr;gap:20px}
+.year .grid{display:flex;flex-direction:column}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 14px;align-content:start}
+.month{position:relative;border-radius:10px;padding:5px 5px 7px;transition:background .8s,box-shadow .8s,opacity .8s}
+.month b{display:block;padding-left:2px;font:700 12px Nunito;color:var(--ink3);margin-bottom:5px;letter-spacing:.04em}
+.months.focus .month{opacity:.4}.months.focus .month.noticed{opacity:1}
+.month.noticed{background:rgba(164,111,184,.13);box-shadow:inset 0 0 0 1.5px rgba(164,111,184,.45)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{all:unset;cursor:pointer;aspect-ratio:1;border-radius:50%;background:#e6e1d8;position:relative;transition:transform .3s}
+.day.pad{visibility:hidden;pointer-events:none}
+.day.w{background:var(--violet)}.day.s{background:var(--teal)}.day.k{background:var(--gold-lt)}
+.day.ws{background:linear-gradient(135deg,var(--violet) 50%,var(--teal) 50%)}
+.day.key{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink2)}
+.day:hover,.day:focus-visible,.day.open{transform:scale(1.5);z-index:2}
+.day:focus-visible{outline:2px solid var(--violet-deep)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink3);margin-top:12px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend span.n::before{border-radius:3px;background:rgba(164,111,184,.22);box-shadow:inset 0 0 0 1.5px rgba(164,111,184,.6)}
+.dayline{margin-top:12px;min-height:24px;font:italic 16px Lora,serif;color:var(--ink3)}
+.side{border-left:1px solid var(--app-line);padding-left:18px;position:relative}
+.side h6{margin:0 0 10px;font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.nlist{display:flex;flex-direction:column;gap:10px;transition:opacity .5s}
+.nlist button{all:unset;cursor:pointer;padding:11px 13px;border-radius:12px;background:#f1eef0;font:400 16px/1.45 Lora,serif;transition:background .6s,box-shadow .6s}
+.nlist button small{display:block;font:800 10px Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-deep);margin-bottom:3px}
+.nlist button.on{background:#efe3f4;box-shadow:inset 0 0 0 1.5px rgba(164,111,184,.55)}
+.nlist button:focus-visible{outline:2px solid var(--violet-deep)}
+.daycard{position:absolute;inset:0 0 auto 18px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.12);padding:16px 18px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;pointer-events:none}
+.daycard.show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:640px){.daycard.show{display:block}.year .area:has(.side.day-open) .legend,.year .area:has(.side.day-open) .dayline{display:none}}
+.daycard .x{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;font:400 22px/1 Nunito;color:var(--ink3);padding:4px 6px}
+.daycard .x:focus-visible{outline:2px solid var(--violet-deep)}
+.daycard h5{font:500 20px Lora,serif;margin:0 0 10px}
+.daycard .r{margin:0 0 10px}
+.daycard .r em{display:block;font-style:normal;font:800 10px Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-deep);margin-bottom:2px}
+.daycard .r span{font:400 16px/1.5 Lora,serif}
+.daycard .r q{font:italic 16px/1.5 Lora,serif}
+.side.day-open .nlist{opacity:0;pointer-events:none}
+
+/* Night */
+.night .dusk{position:absolute;inset:0;background:linear-gradient(180deg,#efd6bc 0%,#d6a493 50%,#7b5679 100%);opacity:0}
+.night .sky{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,#2a1f2e 0%,#0d0a08 72%);opacity:0}
+.night .bar{background:transparent;border-color:transparent}
+.night .clock{position:absolute;left:7%;top:18%;color:var(--ink2);text-shadow:0 1px 18px rgba(0,0,0,.08)}
+.night .clock .tm{font:200 92px/1 "Helvetica Neue",Helvetica,system-ui,sans-serif;letter-spacing:-.02em}
+.night .clock .dt{font:400 18px Lora,serif;margin-top:12px;opacity:.85}
+.night .clock .lines{position:relative;height:60px;margin-top:14px}
+.night .clock .lines div{position:absolute;left:0;top:0;font:italic 19px Lora,serif;white-space:nowrap}
+.night .sit{position:absolute;right:6%;top:50%;transform:translateY(-46%);width:40%;text-align:center;color:#d4c1a6;opacity:0;pointer-events:none}
+.bloom{width:240px;max-width:90%;aspect-ratio:1;margin:0 auto 14px;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.7);opacity:.6}40%,55%{transform:scale(1);opacity:1}}
+.night .sit p{font:400 19px/1.5 Lora,serif;margin:0}
+.night .stars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 30% 70%,#fff6 50%,transparent),radial-gradient(1.2px 1.2px at 52% 14%,#fff7 50%,transparent),radial-gradient(1px 1px at 78% 30%,#fff6 50%,transparent),radial-gradient(1.3px 1.3px at 88% 78%,#fff6 50%,transparent),radial-gradient(1px 1px at 64% 86%,#fff5 50%,transparent),radial-gradient(1.1px 1.1px at 22% 48%,#fff5 50%,transparent);animation:drift 60s linear infinite}
+@keyframes drift{to{transform:translateY(-24px)}}
+.slider{position:absolute;left:calc(7% - 14px);bottom:calc(9% - 10px);width:min(388px,52%);z-index:4;padding:10px 14px 8px;border-radius:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.slider .ends{display:flex;justify-content:space-between;font:700 13px Nunito;margin-bottom:6px}
+.slider input{width:100%;accent-color:var(--violet-deep);height:28px;cursor:grab}
+.slider .hint{font:italic 15px Lora,serif;margin-top:4px}
+
+@media (max-width:640px){
+  section.rooms{padding:52px 12px 72px}
+  .ipad{border-radius:28px;padding:10px}
+  .screen{aspect-ratio:3/4.4;border-radius:20px}
+  .tabs button{padding:8px 13px;font-size:13px}
+  .bar{padding:0 12px}.bar .t small{display:none}.bar .t{font-size:15px}
+  .pill{padding:7px 12px;font-size:12px}
+  .write .area{flex-direction:column}
+  .write .page{background:repeating-linear-gradient(#eef0f0 0 43px,#dfe3e4 43px 44px)}
+  .write{--L:22px;--T:70px;--s:.5}.write .lines{font-size:26px;line-height:44px}
+  .write .hint{left:7%;bottom:20px;font-size:15px}
+  .write.became .page{flex:0 0 27%;margin:12px}
+  .write .entry{border-left:0;border-top:1px solid var(--app-line)}
+  .write .entry .in{min-width:0;padding:18px 20px 0}
+  .write .entry h4{font-size:20px}.write .entry p{font-size:17px}
+  .write .ask{bottom:12px;padding:10px 12px;gap:10px}.write .ask span{font-size:14px}
+
+  .beside .area{grid-template-columns:1fr;grid-template-rows:1.55fr 1fr}
+  .chat{border-right:0;border-bottom:1px solid var(--app-line);padding:14px 12px;gap:8px}
+  .msg{font-size:13.5px;padding:8px 11px;max-width:88%}.chips small{display:none}
+  .chips button{font-size:14px;padding:8px 12px;max-width:260px}
+  .jr{padding:12px 16px}.jr small{display:none}.jr h4{font-size:17px;margin:0 0 4px}.jr p,.jr .carried{font-size:13.5px;line-height:1.5}.jr .carried{margin-top:8px}
+  .year .area{display:flex;flex-direction:column;padding:12px 12px;gap:10px}
+  .months{grid-template-columns:repeat(4,1fr);gap:4px 8px}.month{padding:2px 3px 3px}.month b{margin-bottom:2px;font-size:11px}.days{gap:1.5px}
+  .legend{gap:10px;font-size:11px;margin-top:8px}.dayline{font-size:14px;margin-top:6px}
+  .side{border-left:0;padding-left:0;flex:1;min-height:0;display:flex;flex-direction:column}.side h6{margin-bottom:6px}
+  .nlist{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .nlist button{flex:0 0 86%;scroll-snap-align:start;font-size:14px;padding:9px 11px}
+  .side.day-open .nlist,.side.day-open h6{display:none}
+  .side{overflow-y:auto}.daycard{position:static;display:none;box-shadow:none;border:1px solid var(--app-line);padding:10px 12px!important;padding:12px 14px}.daycard h5{font-size:15px;margin-bottom:4px}.daycard .r{margin-bottom:4px}.daycard .r span,.daycard .r q{font-size:13px;line-height:1.4}
+  .night .clock{left:0;right:0;text-align:center;top:9%}.night .clock .tm{font-size:64px}
+  .night .clock .lines{height:52px}.night .clock .lines div{left:0;right:0;white-space:normal;font-size:16px;padding:0 20px}
+  .night .sit{left:0;right:0;width:auto;top:auto;bottom:27%;transform:none;padding:0 24px}
+  .bloom{width:116px}.night .sit p{font-size:16px}
+  .slider{left:7%;right:7%;width:auto;bottom:4%}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head>
+<body>
+
+<section class="rooms" id="ipad" aria-labelledby="rooms-h">
+  <div class="head">
+    <span class="soon">Coming soon to iPad</span>
+    <h2 id="rooms-h">Ren on iPad. Step inside.</h2>
+    <p>Tap any room. Or let it show you.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Ren on iPad">
+    <button role="tab" id="t-write" aria-controls="r-write" aria-selected="true">Write<span class="fill"></span></button>
+    <button role="tab" id="t-beside" aria-controls="r-beside" aria-selected="false" tabindex="-1">Beside<span class="fill"></span></button>
+    <button role="tab" id="t-year" aria-controls="r-year" aria-selected="false" tabindex="-1">Your year<span class="fill"></span></button>
+    <button role="tab" id="t-night" aria-controls="r-night" aria-selected="false" tabindex="-1">Night<span class="fill"></span></button>
+  </div>
+  <div class="ipad"><div class="screen">
+
+    <div class="room write on" id="r-write" role="tabpanel" aria-labelledby="t-write">
+      <div class="bar"><span>Close</span><span class="t">By hand<small>Your ink lives here until it becomes words.</small></span><button class="pill hide" data-bring>Bring it into words</button></div>
+      <div class="area">
+        <div class="page">
+          <canvas aria-label="A page you can write on"></canvas>
+          <div class="lines" aria-label="I keep thinking about the conversation with my sister. Something shifted but I don't know what it was yet.">
+            <span class="ln">I keep thinking about</span>
+            <span class="ln">the conversation with my sister.</span>
+            <span class="ln">Something shifted but I</span>
+            <span class="ln">don't know what it was yet.</span>
+          </div>
+          <i class="nib"></i>
+          <div class="hint">This page is yours. Write anything.</div>
+        </div>
+        <div class="entry"><div class="in">
+          <small>Journal · By hand</small>
+          <h4>Thursday evening</h4>
+          <p data-typed><span>I keep thinking about</span> <span>the conversation with my sister.</span> <span>Something shifted but I</span> <span>don't know what it was yet.</span></p>
+        </div></div>
+      </div>
+      <div class="ask" role="group" aria-label="Keep the page"><span>Keep this page alongside what it became?</span><button class="pill" data-keep>Keep it</button></div>
+    </div>
+
+    <div class="room beside" id="r-beside" role="tabpanel" aria-labelledby="t-beside">
+      <div class="bar"><span>Ren</span><span class="t">Ren, beside your journal</span><span></span></div>
+      <div class="area">
+        <div class="chat" aria-live="polite">
+          <div class="msg me" data-m="0">I wrote about my sister but I stopped before I got to the real thing.</div>
+          <div class="msg ren" data-m="1"><span data-line>The real thing is usually the one that waits until you're almost done.</span><br><button class="carry" data-carry>Carry this into my journal</button></div>
+          <div class="chips" data-chips><small>What would you say?</small>
+            <button data-pick="a">Yeah. I think I'm afraid of what I'd find if I said it plainly.</button>
+            <button data-pick="b">I don't even know where I'd start.</button>
+          </div>
+          <div class="msg me" data-m="2" hidden></div>
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="msg ren" data-m="3" hidden></div>
+        </div>
+        <div class="jr">
+          <small>Journal · By hand</small>
+          <h4>Thursday evening</h4>
+          <p>I keep thinking about the conversation with my sister. Something shifted but I don't know what it was yet.</p>
+          <div class="carried" data-landed></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="room year" id="r-year" role="tabpanel" aria-labelledby="t-year">
+      <div class="bar"><span>Close</span><span class="t">Your year</span><span>Read it as a book</span></div>
+      <div class="area">
+        <div class="grid">
+          <div class="months" data-months></div>
+          <div class="legend"><span style="--c:var(--violet)">Wrote</span><span style="--c:var(--teal)">Sat</span><span style="--c:var(--gold-lt)">Kept a line</span><span class="n">What Ren noticed</span></div>
+          <div class="dayline" data-dayline aria-live="polite">Every day holds something.</div>
+        </div>
+        <div class="side">
+          <h6>What Ren noticed</h6>
+          <div class="nlist">
+            <button data-n="1"><small>February</small>The sits got shorter this month. You kept them anyway.</button>
+            <button data-n="6"><small>July</small>You wrote less about what you did and more about how things felt. That is a different kind of attention.</button>
+            <button data-n="10"><small>November</small>You came back to the page every time something hard happened. That is not small.</button>
+          </div>
+          <div class="daycard" role="dialog" aria-label="One day"><button class="x" aria-label="Close">×</button><div data-card></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="room night" id="r-night" role="tabpanel" aria-labelledby="t-night">
+      <div class="dusk"></div><div class="sky"></div><div class="stars"></div>
+      <div class="bar"><span>Ren</span><span class="t">Ren nearby</span><span></span></div>
+      <div class="clock"><div class="tm" data-time>4:20 PM</div><div class="dt" data-date></div>
+        <div class="lines"><div data-dayl>Ren is nearby whenever you want to talk.</div><div data-restl style="opacity:0">Rest well. Tomorrow can wait for the morning.</div></div></div>
+      <div class="sit">
+        <svg class="bloom" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#b28ac4" fill-opacity=".3">
+          <ellipse rx="11" ry="36"/><ellipse rx="11" ry="36" transform="rotate(22.5)"/><ellipse rx="11" ry="36" transform="rotate(45)"/><ellipse rx="11" ry="36" transform="rotate(67.5)"/><ellipse rx="11" ry="36" transform="rotate(90)"/><ellipse rx="11" ry="36" transform="rotate(112.5)"/><ellipse rx="11" ry="36" transform="rotate(135)"/><ellipse rx="11" ry="36" transform="rotate(157.5)"/></g><circle r="7" fill="#d9c2e3" fill-opacity=".75"/></svg>
+        <p>Breathe in slowly. Let this moment be enough.</p>
+      </div>
+      <div class="slider"><div class="ends"><span>Day</span><span>Night</span></div>
+        <input type="range" min="0" max="1000" value="0" aria-label="From day to night" data-slide>
+        <div class="hint">Drag to feel the difference.</div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<script>
+(()=>{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sec=$("#ipad"), tabs=$$('[role=tab]',sec), rooms=$$('.room',sec), scr=$(".screen",sec);
+const fit=()=>{const w=scr.clientWidth; scr.style.setProperty("--z",(w<560? w/360 : w/800).toFixed(3))}; fit(); addEventListener("resize",fit);
+const Z=()=>parseFloat(scr.style.getPropertyValue("--z"))||1; /* positions are measured on screen and set inside the zoomed room */
+let cur=0, auto=!still, timers=[], inView=false, started=false, idle=null, raf=0;
+const later=(ms,f)=>{const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);f()},ms);timers.push(t);return t};
+const clear=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)};
+
+/* ---------- Write ---------- */
+const W=$("#r-write"), page=$(".page",W), lns=$$(".ln",W), nib=$(".nib",W), bring=$("[data-bring]",W), ask=$(".ask",W), keep=$("[data-keep]",W), hint=$(".hint",W), cv=$("canvas",W), tw=$$("[data-typed] span",W);
+let drew=false, pen=null, inkBottom=0, inkRight=0;
+tw.forEach(sp=>{sp.innerHTML=sp.textContent.split(" ").map(w=>`<i>${w}</i>`).join(" ")});
+const ctx=cv.getContext("2d");
+function sizeCanvas(){const r=page.getBoundingClientRect(),z=Z(),d=devicePixelRatio||1,w=r.width/z,h=r.height/z;cv.style.width=w+"px";cv.style.height=h+"px";cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#2b2b2e"}
+/* the visitor can write on the page with a finger, mouse or Apple Pencil; their ink stays on the page */
+cv.addEventListener("pointerdown",e=>{if(W.classList.contains("became"))return;userTouched();clear();nib.style.opacity=0;settleWriteInk();
+  if(!drew)sizeCanvas(); drew=true;hint.style.opacity=0;const r=page.getBoundingClientRect(),z=Z();pen={x:(e.clientX-r.left)/z,y:(e.clientY-r.top)/z};cv.setPointerCapture(e.pointerId);
+  later(1200,()=>bring.classList.remove("hide"))});
+cv.addEventListener("pointermove",e=>{if(!pen)return;const r=page.getBoundingClientRect(),z=Z(),x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;
+  ctx.lineWidth=e.pointerType==="pen"&&e.pressure?1.2+e.pressure*3.4:2.6;ctx.beginPath();ctx.moveTo(pen.x,pen.y);ctx.lineTo(x,y);ctx.stroke();pen={x,y};inkBottom=Math.max(inkBottom,y+4);inkRight=Math.max(inkRight,x+4)});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>pen=null));
+function writeReset(){W.classList.remove("became");lns.forEach(l=>{l.style.setProperty("--d","0s");l.classList.remove("done","read")});$$("[data-typed] i",W).forEach(s=>s.classList.remove("shown"));
+  bring.classList.add("hide");ask.className="ask";ask.querySelector("span").textContent="Keep this page alongside what it became?";keep.style.display="";nib.style.opacity=0;
+  hint.style.opacity="";if(drew){ctx.clearRect(0,0,cv.width,cv.height);drew=false}inkBottom=0;inkRight=0;W.style.removeProperty("--s");cv.style.width=cv.style.height=""}
+function settleWriteInk(){lns.forEach(l=>{l.style.setProperty("--d","0s");l.classList.add("done")})}
+function writeInk(done){
+  let t=0;
+  lns.forEach(l=>{const d=.9+l.textContent.length*0.03;
+    later(t,()=>{const z=Z(),pr=page.getBoundingClientRect(),lr=l.getBoundingClientRect();l.style.setProperty("--d",d+"s");l.classList.add("done");
+      nib.style.transition="none";nib.style.opacity=1;nib.style.left=(lr.left-pr.left)/z+"px";nib.style.top=(lr.top-pr.top)/z+lr.height/z*.66+"px";void nib.offsetWidth;
+      nib.style.transition=`left ${d}s linear, opacity .4s`;nib.style.left=(lr.right-pr.left)/z+"px"});
+    t+=d*1000+250});
+  later(t,()=>{nib.style.opacity=0;done&&done()});
+}
+/* each handwritten line glows as it is read, and its words travel into the entry, one line at a time */
+function writeBring(){
+  if(W.classList.contains("became"))return; bring.classList.add("hide"); nib.style.opacity=0; settleWriteInk();
+  const phone=matchMedia("(max-width:640px)").matches, area=$(".area",W), base=phone?.5:.46;
+  /* the kept page is smaller; fit the handwriting and all of the visitor's ink inside it */
+  const L=$(".lines",W), lt=parseFloat(getComputedStyle(L).top), ll=parseFloat(getComputedStyle(L).left);
+  const keptH=phone? area.clientHeight*.27 : area.clientHeight-36, keptW=phone? area.clientWidth-24 : area.clientWidth*.36;
+  const inkH=Math.max(inkBottom, lt+L.offsetHeight), inkW=Math.max(inkRight, ll+Math.max(...lns.map(x=>x.offsetWidth)));
+  W.style.setProperty("--s",Math.min(base,(keptH-10)/inkH,(keptW-14)/inkW).toFixed(3));
+  W.classList.add("became");
+  let t=1100;
+  lns.forEach((l,i)=>{const words=$$("i",tw[i]);
+    later(t,()=>l.classList.add("read"));
+    words.forEach((w,k)=>later(t+250+k*140,()=>w.classList.add("shown")));
+    t+=250+words.length*140+300; later(t,()=>l.classList.remove("read"))});
+  later(t+900,()=>ask.classList.add("show"));
+  if(auto) later(t+900+4000,writeKeep);
+}
+function writeKeep(){ask.classList.add("kept");ask.querySelector("span").textContent=drew?"What you wrote is yours, held here, even if these walls can't read it.":"Kept. Your handwriting stays beside what it became.";keep.style.display="none"}
+bring.onclick=()=>{userTouched();clear();writeBring()};
+keep.onclick=()=>{userTouched();clear();writeKeep()};
+function playWrite(){writeReset();later(400,()=>writeInk(()=>{later(900,()=>bring.classList.remove("hide"));if(auto)later(900+2500,writeBring)}))}
+function settleWrite(){if(!W.classList.contains("became")){settleWriteInk();bring.classList.remove("hide")}}
+
+/* ---------- Beside ---------- */
+const B=$("#r-beside"), m0=$('[data-m="0"]',B), m1=$('[data-m="1"]',B), m2=$('[data-m="2"]',B), m3=$('[data-m="3"]',B), chips=$("[data-chips]",B), typing=$(".typing",B), carry=$("[data-carry]",B), landed=$("[data-landed]",B);
+const PICK={a:{me:"Yeah. I think I'm afraid of what I'd find if I said it plainly.",ren:"That kind of fear usually means something worth finding is there. You don't have to go all at once."},
+            b:{me:"I don't even know where I'd start.",ren:"You don't need to know where it starts. You just said something true right now. That's already a beginning."}};
+/* the newest words stay in view, as in a real conversation */
+const chatEl=$(".chat",B); new MutationObserver(()=>{chatEl.scrollTop=chatEl.scrollHeight}).observe(chatEl,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["class","hidden"]});
+function besideReset(){chatEl.scrollTop=0;[m0,m1].forEach(m=>m.classList.remove("show"));[m2,m3].forEach(m=>{m.hidden=true;m.classList.remove("show");m.textContent=""});chips.hidden=false;chips.classList.remove("show");typing.classList.remove("show");carry.className="carry";carry.style.display="";landed.textContent="";landed.style.opacity=0;$$(".flying",B).forEach(f=>f.remove())}
+function say(text,el,done){/* Ren's reply arrives word by word, at a reading pace */
+  el.hidden=false;el.textContent="";el.classList.add("show");const words=text.split(" ");let i=0;
+  const step=()=>{el.textContent=words.slice(0,++i).join(" ");if(i<words.length)later(150,step);else done&&done()};step()}
+function besidePick(k){if(!m2.hidden)return;chips.classList.remove("show");chips.hidden=true;
+  m2.textContent=PICK[k].me;m2.hidden=false;void m2.offsetWidth;m2.classList.add("show");
+  later(900,()=>typing.classList.add("show"));
+  later(2600,()=>{typing.classList.remove("show");say(PICK[k].ren,m3,()=>{if(!landed.textContent)carry.classList.add("show","glow");if(auto)later(3800,besideCarry)})})}
+function besideCarry(){
+  if(landed.textContent)return; carry.classList.remove("glow");carry.style.display="none";
+  const z=Z(), line=$("[data-line]",B), r=B.getBoundingClientRect(), a=line.getBoundingClientRect();
+  landed.textContent=line.textContent;landed.style.opacity=0;const dst=landed.getBoundingClientRect();
+  const f=document.createElement("div");f.className="flying";f.textContent=line.textContent;
+  f.style.left=(a.left-r.left)/z-12+"px";f.style.top=(a.top-r.top)/z-8+"px";f.style.width=a.width/z+24+"px";B.appendChild(f);void f.offsetWidth;
+  f.style.left=(dst.left-r.left)/z+"px";f.style.top=(dst.top-r.top)/z+"px";f.style.width=dst.width/z+"px";f.style.background="#fff";
+  later(1400,()=>{landed.style.opacity=1;f.style.opacity=0;later(600,()=>f.remove())});
+}
+$$("[data-pick]",B).forEach(b=>b.onclick=()=>{userTouched();clear();besidePick(b.dataset.pick)});
+carry.onclick=()=>{userTouched();clear();besideCarry()};
+function playBeside(){besideReset();
+  later(500,()=>m0.classList.add("show"));
+  later(2200,()=>typing.classList.add("show"));
+  later(3900,()=>{typing.classList.remove("show");m1.classList.add("show")});
+  later(7400,()=>chips.classList.add("show"));
+  if(auto) later(11400,()=>besidePick("a"));
+}
+function settleBeside(){m0.classList.add("show");m1.classList.add("show");if(m2.hidden)chips.classList.add("show");if(!landed.textContent)carry.classList.add("show")}
+
+/* ---------- Your year ---------- */
+const Y=$("#r-year"), grid=$("[data-months]",Y), side=$(".side",Y), dc=$(".daycard",Y), card=$("[data-card]",Y), dayline=$("[data-dayline]",Y);
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MF=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const KEY={"2-14":{d:"March 14",w:"Couldn't sleep. Wrote about the job and realized I'm more relieved than I admitted.",s:"Morning sit, twelve minutes.",k:"Relief is information."},
+           "5-3":{d:"June 3",w:"Long day. Wrote one line: I am tired of being careful all the time.",s:"No sit recorded.",k:"I am tired of being careful all the time."},
+           "9-22":{d:"October 22",w:"Wrote about my father for the first time. Three pages. Left it.",s:"Evening sit, eight minutes.",k:"Left it was the right thing."}};
+let seed=11;const rnd=()=>((seed=(seed*9301+49297)%233280)/233280);
+/* Jan finding the habit; Feb short sits, kept anyway; Mar the job; Apr-May steadier; Jun tired, quiet;
+   Jul feelings, more writing; Aug a lull; Sep sits come in the evenings; Oct father; Nov back to the page; Dec easing */
+const P=[[.30,.20,.04],[.30,.62,.05],[.48,.30,.10],[.42,.40,.06],[.40,.44,.06],[.20,.14,.05],[.66,.30,.12],[.22,.22,.03],[.40,.70,.08],[.52,.60,.12],[.72,.50,.12],[.44,.46,.06]];
+const YEAR=2026, label={w:"Wrote",s:"Sat",ws:"Wrote and sat",k:"Kept a line","":"A quiet day"};
+M.forEach((m,mi)=>{const el=document.createElement("div");el.className="month";el.dataset.m=mi;el.innerHTML=`<b>${m}</b><div class="days"></div>`;
+  const days=$(".days",el), n=new Date(YEAR,mi+1,0).getDate(), lead=(new Date(YEAR,mi,1).getDay()+6)%7;
+  for(let p=0;p<lead;p++){const x=document.createElement("i");x.className="day pad";days.appendChild(x)}
+  for(let d=1;d<=n;d++){
+    const b=document.createElement("button");b.className="day";const k=KEY[mi+"-"+d];let c="";
+    if(k){c="ws";b.classList.add("ws","key");b.dataset.key=mi+"-"+d}
+    else{let [pw,ps,pk]=P[mi]; const wd=(lead+d-1)%7, wk=wd>=5?.75:1;
+      for(const kd of Object.keys(KEY)){const [km,kdd]=kd.split("-").map(Number); if(km===mi&&Math.abs(kdd-d)<=3){pw=Math.min(.95,pw+.35);ps=Math.min(.95,ps+.2)}}
+      const w=rnd()<pw*wk, st=rnd()<ps*wk, kp=rnd()<pk; c=w&&st?"ws":w?"w":st?"s":kp?"k":""; if(c)b.classList.add(c)}
+    b.dataset.label=`${MF[mi]} ${d} · ${label[c]}`;b.setAttribute("aria-label",k?k.d+", open":b.dataset.label);b.tabIndex=k?0:-1;days.appendChild(b)}
+  grid.appendChild(el)});
+function closeDay(){dc.classList.remove("show");side.classList.remove("day-open");$$(".day.open",Y).forEach(x=>x.classList.remove("open"))}
+function openDay(key){const k=KEY[key], btn=$(`[data-key="${key}"]`,Y);$$(".day.open",Y).forEach(x=>x.classList.remove("open"));btn.classList.add("open");
+  card.innerHTML=`<h5>${k.d}</h5><div class="r"><em>Wrote</em><span>${k.w}</span></div><div class="r"><em>Sat</em><span>${k.s}</span></div><div class="r"><em>Kept</em><q>${k.k}</q></div>`;
+  side.classList.add("day-open");dc.classList.add("show");dayline.textContent=btn.dataset.label}
+function notice(mi){closeDay();dayline.textContent="Every day holds something.";const nl=$(".nlist",Y),nb=$(`.nlist button[data-n="${mi}"]`,Y);if(nl.scrollWidth>nl.clientWidth)nl.scrollTo({left:nb.offsetLeft-nl.offsetLeft,behavior:"smooth"});grid.classList.add("focus");$$(".month",Y).forEach(m=>m.classList.toggle("noticed",+m.dataset.m===mi));$$(".nlist button",Y).forEach(b=>b.classList.toggle("on",+b.dataset.n===mi))}
+grid.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;userTouched();clear();grid.classList.remove("focus");
+  if(b.dataset.key)openDay(b.dataset.key);else{closeDay();b.classList.add("open");dayline.textContent=b.dataset.label}});
+grid.addEventListener("pointerover",e=>{const b=e.target.closest(".day:not(.pad)");if(b&&!dc.classList.contains("show"))dayline.textContent=b.dataset.label});
+$(".x",dc).onclick=()=>{userTouched();clear();closeDay();dayline.textContent="Every day holds something."};
+$$(".nlist button",Y).forEach(b=>b.onclick=()=>{userTouched();clear();notice(+b.dataset.n)});
+function yearReset(){closeDay();grid.classList.remove("focus");$$(".month",Y).forEach(m=>m.classList.remove("noticed"));$$(".nlist button",Y).forEach(b=>b.classList.remove("on"));dayline.textContent="Every day holds something."}
+function playYear(){yearReset();
+  later(3300,()=>openDay("9-22"));
+  later(3300+11000,()=>notice(10));
+}
+function settleYear(){}
+
+/* ---------- Night ---------- */
+const N=$("#r-night"), slide=$("[data-slide]",N), dusk=$(".dusk",N), sky=$(".sky",N), stars=$(".stars",N), sit=$(".sit",N), clockEl=$(".clock",N), tm=$("[data-time]",N), dayl=$("[data-dayl]",N), restl=$("[data-restl]",N), ends=$(".slider",N);
+$("[data-date]",N).textContent=new Date().toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"});
+const cl=v=>Math.max(0,Math.min(1,v)), mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+function setLight(t){/* 0 is a 4:20 PM afternoon, 1 is 10:30 PM; dusk passes on the way */
+  slide.value=Math.round(t*1000);
+  dusk.style.opacity=cl(t*2.2); sky.style.opacity=cl((t-.5)/.3); stars.style.opacity=cl((t-.7)/.3);
+  const k=cl((t-.6)/.06), c=mix([61,42,24],[212,193,166],k), ec=mix([107,78,53],[212,193,166],k);
+  const ke=cl((t-.42)/.06); ends.style.background=ke<.5?"rgba(255,250,244,.5)":"rgba(18,12,16,.32)"; ends.style.color=ke<.5?"rgb(92,64,44)":"rgb(222,206,184)"; clockEl.style.color=`rgb(${c})`; clockEl.style.textShadow=k<.5?"0 0 22px rgba(255,238,224,.65)":"0 0 22px rgba(0,0,0,.4)"; 
+  const mins=16*60+20+Math.round(t*370/5)*5, d=new Date(); d.setHours(Math.floor(mins/60),mins%60,0);
+  tm.textContent=d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  dayl.style.opacity=cl(1-(t-.4)/.15); restl.style.opacity=cl((t-.64)/.15); sit.style.opacity=cl((t-.6)/.3);
+}
+slide.addEventListener("input",()=>{userTouched();clear();setLight(slide.value/1000)});
+function glide(from,to,ms,done){const t0=performance.now();const step=n=>{const p=cl((n-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;setLight(from+(to-from)*e);if(p<1)raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
+function nightReset(){setLight(0)}
+function playNight(){nightReset();later(1800,()=>glide(0,1,4200))}
+function settleNight(){}
+setLight(0);
+
+/* ---------- rooms ---------- */
+const plays=[playWrite,playBeside,playYear,playNight], settles=[settleWrite,settleBeside,settleYear,settleNight], resets=[writeReset,besideReset,yearReset,nightReset];
+const D=[26000,28000,22000,17000]; /* how long each room stays when nobody touches it */
+function fillTo(i,ms){tabs.forEach(t=>{const f=$(".fill",t);f.style.transition="none";f.style.transform="scaleX(0)"});
+  if(ms){const f=$(".fill",tabs[i]);void f.offsetWidth;f.style.transition=`transform ${ms}ms linear`;f.style.transform="scaleX(1)"}}
+/* fresh: start the room from the beginning and play it; otherwise keep what the visitor did there */
+function show(i,{fresh=true}={}){clear();cur=i;
+  tabs.forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1});
+  if(fresh&&!still){const r=rooms[i];r.classList.add("instant");resets[i]();void r.offsetWidth;r.classList.remove("instant")}
+  rooms.forEach((r,j)=>{const was=r.classList.contains("on");r.classList.toggle("on",j===i);if(was&&j!==i){r.classList.add("leaving");setTimeout(()=>r.classList.remove("leaving"),950)}});
+  if(still){settles[i]();return}
+  if(fresh){later(900,plays[i]); if(auto){fillTo(i,D[i]);later(D[i],()=>show((i+1)%4))} else fillTo(i,0)}
+  else {fillTo(i,0);settles[i]()}
+}
+const touched=[false,false,false,false];
+/* a touch hands the iPad to the visitor; after a quiet minute it starts showing again */
+function userTouched(){auto=false;touched[cur]=true;fillTo(cur,0);clearTimeout(idle);if(!still)idle=setTimeout(()=>{auto=true;touched.fill(false);if(inView)show((cur+1)%4)},60000)}
+tabs.forEach((t,i)=>{const go=()=>{const keepIt=touched[i];userTouched();show(i,{fresh:!keepIt})};t.onclick=go;
+  t.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const j=(i+k+4)%4;tabs[j].focus();tabs[j].click()}}});
+new IntersectionObserver(es=>es.forEach(e=>{const was=inView;inView=e.isIntersecting;
+  if(inView&&!started){started=true;show(0)}
+  else if(inView&&!was&&auto){show(cur)}
+  else if(!inView&&was&&auto){clear();fillTo(cur,0)}
+}),{threshold:.45}).observe($(".ipad",sec));
+})();
+</script>
+<script>/* tell the home page how tall this is */(function(){const post=()=>parent.postMessage({renRoomsH:document.documentElement.scrollHeight},"*");new ResizeObserver(post).observe(document.body);addEventListener("load",post)})()</script>
+</body></html>
