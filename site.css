@@ -415,5 +415,24 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 @media (max-width:760px){.ipair .stage{flex-direction:column;align-items:center}.ipair .ipad{flex:none}.ipair .phone{margin:0 0 -40px;transform:none;width:150px;flex-basis:auto;order:2}.ipair .ipad{width:100%}}
 
 
-/* On a phone the whole iPad screen is too small to read: a closer crop of the part that matters (Dave, 16 Dec: "Hard to read and see screen shot text on iPhone"). */
-@media (max-width:640px){.ipad picture img{aspect-ratio:auto;object-fit:contain}}
+/* ── iPad shows: a few real screens of one area, each drifting slowly in on its key moment ──
+   Dave, 16 Dec: "make the images a little more interactive ... transitioning between multiple
+   screens", and "pausing long enough to make sure that the feature areas land ... zooming in right
+   on the right areas ... They need to feel intimate." Only transform and opacity move. */
+.ipad .screen{position:relative;overflow:hidden;border-radius:19px;aspect-ratio:1600/1103;background:#0d0b09}
+.ipad.sm .screen{border-radius:12px}
+.ipad .screen picture{position:absolute;inset:0;opacity:0;will-change:opacity,transform;transform:none}
+.ipad .screen:not(.live) picture:first-child{opacity:1}
+.ipad .screen img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.ipad .screen.live img{opacity:0;transition:opacity .9s ease}
+.ipad .screen.live img.ok{opacity:1}
+.ipad .screen picture.now{opacity:1;transition:none}
+.ipad .screen picture.in{opacity:1;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.ipad .screen picture.drift{transform:scale(var(--z)) translate(var(--tx),var(--ty));transition:opacity 1.6s cubic-bezier(.45,0,.25,1),transform 6.8s cubic-bezier(.22,.61,.36,1)}
+.showdots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;display:flex;gap:0;padding:0 6px;border-radius:99px;background:rgba(26,15,8,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.showdots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
+.showdots button::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45;transition:opacity .4s,transform .4s}
+.showdots button[aria-current="true"]::before{opacity:1;transform:scale(1.2)}
+.ipad.sm .showdots{bottom:8px}
+@media (max-width:640px){.ipad .screen{aspect-ratio:5/4}}
+@media (prefers-reduced-motion:reduce){.ipad .screen picture.drift{transform:none}.ipad .screen picture.in,.ipad .screen picture.drift{transition:opacity .6s linear}}
