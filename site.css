@@ -414,3 +414,6 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 .ipair .three span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--violet-rel);margin-right:8px;vertical-align:middle}
 @media (max-width:760px){.ipair .stage{flex-direction:column;align-items:center}.ipair .ipad{flex:none}.ipair .phone{margin:0 0 -40px;transform:none;width:150px;flex-basis:auto;order:2}.ipair .ipad{width:100%}}
 
+
+/* On a phone the whole iPad screen is too small to read: a closer crop of the part that matters (Dave, 16 Dec: "Hard to read and see screen shot text on iPhone"). */
+@media (max-width:640px){.ipad picture img{aspect-ratio:auto;object-fit:contain}}
