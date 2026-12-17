@@ -369,3 +369,45 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 .film-k{color:var(--gold-lt);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
 .film-v{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:24px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45);display:block;margin:0 auto}
 .film-note{color:#cbb8d6;font-size:13px;margin:12px 0 0}
+
+/* Ren on iPad: the homepage sections. Same tokens and type as the rest of the site. */
+.ipad{position:relative;border-radius:30px;padding:12px;background:#0d0b09;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06) inset}
+.ipad img,.ipad video{display:block;width:100%;border-radius:19px;aspect-ratio:1600/1103;object-fit:cover;background:#000}
+.ipad.sm{border-radius:18px;padding:7px}.ipad.sm img{border-radius:12px}
+.pencil{position:absolute;width:62%;height:16px;right:-6%;bottom:-26px;transform:rotate(-9deg);border-radius:8px 3px 3px 8px;
+  background:linear-gradient(180deg,#fff 0%,#f1efec 55%,#d9d6d1 100%);box-shadow:0 14px 22px -10px rgba(0,0,0,.55)}
+.pencil::before{content:"";position:absolute;left:-30px;top:0;border-right:30px solid #e9e6e1;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pencil::after{content:"";position:absolute;left:-36px;top:6px;width:7px;height:4px;border-radius:2px;background:#3b3a38}
+.soon{display:inline-flex;align-items:center;gap:8px;font:800 12px Nunito;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt)}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-lt)}
+.day .soon{color:var(--violet-deep)}.day .soon::before{background:var(--violet-rel)}
+.ipad-cap{font:italic 400 16px Lora,serif;color:var(--on-night);margin-top:58px;text-align:center}
+.day .ipad-cap{color:var(--ink3)}
+
+/* W1 Pencil first */
+.ipen{background:radial-gradient(ellipse at 30% 20%,var(--dusk) 0%,var(--night) 65%);color:var(--paper);padding:96px 20px 100px}
+.ipen .head{max-width:760px;margin:0 auto 44px;text-align:center}
+.ipen .head p{color:var(--on-night);font-size:17px;max-width:600px;margin:0 auto}
+.ipen .stage{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.55fr .8fr;gap:44px;align-items:center}
+.became{background:var(--cream);color:var(--ink);border-radius:22px;padding:26px 26px 22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);position:relative}
+.became::before{content:"";position:absolute;left:-30px;top:50%;width:22px;height:2px;background:var(--gold-lt)}
+.became::after{content:"";position:absolute;left:-14px;top:calc(50% - 5px);border-left:8px solid var(--gold-lt);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.became small{display:block;font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-rel);margin-bottom:10px}
+.became p{font:400 18px/1.55 Lora,serif;margin:0 0 14px;color:var(--ink)}
+.became .kept{font-size:13px;color:var(--ink3);border-top:1px solid var(--line-day);padding-top:12px}
+.beats{max-width:1120px;margin:84px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.beats b{display:block;font:500 20px/1.3 Lora,serif;margin:16px 0 4px}
+.beats span{font-size:14.5px;color:var(--on-night)}
+.day .beats span{color:var(--ink3)}
+@media (max-width:860px){.ipen .stage{grid-template-columns:1fr}.became::before,.became::after{display:none}.beats{grid-template-columns:1fr;gap:34px}.pencil{bottom:-20px;height:12px}}
+
+/* W4 Pocket and desk */
+.ipair .stage{max-width:1080px;margin:40px auto 0;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.ipair .ipad{flex:0 1 760px}
+.ipair .phone{flex:0 0 200px;margin-right:-60px;z-index:2;transform:translateY(30px)}
+.ipair .film-tag{position:absolute;left:24px;top:24px;font:800 11px Nunito;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(20,16,12,.55);border-radius:999px;padding:6px 12px}
+.ipair .lines{max-width:680px;margin:64px auto 0;text-align:center}
+.ipair .three{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:18px;font:700 14px Nunito;color:var(--violet-deep)}
+.ipair .three span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--violet-rel);margin-right:8px;vertical-align:middle}
+@media (max-width:760px){.ipair .stage{flex-direction:column;align-items:center}.ipair .ipad{flex:none}.ipair .phone{margin:0 0 -40px;transform:none;width:150px;flex-basis:auto;order:2}.ipair .ipad{width:100%}}
+
