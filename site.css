@@ -374,10 +374,11 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 .ipad{position:relative;border-radius:30px;padding:12px;background:#0d0b09;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06) inset}
 .ipad img,.ipad video{display:block;width:100%;border-radius:19px;aspect-ratio:1600/1103;object-fit:cover;background:#000}
 .ipad.sm{border-radius:18px;padding:7px}.ipad.sm img{border-radius:12px}
-.pencil{position:absolute;width:62%;height:16px;right:-6%;bottom:-26px;transform:rotate(-9deg);border-radius:8px 3px 3px 8px;
-  background:linear-gradient(180deg,#fff 0%,#f1efec 55%,#d9d6d1 100%);box-shadow:0 14px 22px -10px rgba(0,0,0,.55)}
-.pencil::before{content:"";position:absolute;left:-30px;top:0;border-right:30px solid #e9e6e1;border-top:8px solid transparent;border-bottom:8px solid transparent}
-.pencil::after{content:"";position:absolute;left:-36px;top:6px;width:7px;height:4px;border-radius:2px;background:#3b3a38}
+.pencil{position:absolute;width:62%;height:18px;right:-6%;bottom:-28px;transform:rotate(-9deg);border-radius:2px 9px 9px 2px;
+  background:linear-gradient(180deg,#fdfdfc 0%,#f3f1ee 45%,#e2dfda 85%,#cfcbc5 100%);filter:drop-shadow(0 12px 10px rgba(0,0,0,.28))}
+/* The tip and nib are one drawn shape (Dave, 16 Dec: "The tip of it looks odd"). */
+.pencil::before{content:"";position:absolute;left:-39px;top:0;width:40px;height:18px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2218%22%20viewBox%3D%220%200%2040%2018%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f7f6f4%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ebe8e4%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdc9c2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M40%200%20C27%201.6%2014%206.2%207%208.2%20L7%209.8%20C14%2011.8%2027%2016.4%2040%2018%20Z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M8%207.9%20L1.2%208.75%20Q0%209%201.2%209.25%20L8%2010.1%20Z%22%20fill%3D%22%238c877f%22/%3E%3Cpath%20d%3D%22M39.5%20.5%20V17.5%22%20stroke%3D%22%23000%22%20stroke-opacity%3D%22.07%22/%3E%3C/svg%3E") no-repeat}
+.pencil::after{content:none}
 .soon{display:inline-flex;align-items:center;gap:8px;font:800 12px Nunito;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt)}
 .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-lt)}
 .day .soon{color:var(--violet-deep)}.day .soon::before{background:var(--violet-rel)}
@@ -399,7 +400,7 @@ article.read .note{margin-top:28px;padding-top:16px;border-top:1px solid var(--l
 .beats b{display:block;font:500 20px/1.3 Lora,serif;margin:16px 0 4px}
 .beats span{font-size:14.5px;color:var(--on-night)}
 .day .beats span{color:var(--ink3)}
-@media (max-width:860px){.ipen .stage{grid-template-columns:1fr}.became::before,.became::after{display:none}.beats{grid-template-columns:1fr;gap:34px}.pencil{bottom:-20px;height:12px}}
+@media (max-width:860px){.ipen .stage{grid-template-columns:1fr}.became::before,.became::after{display:none}.beats{grid-template-columns:1fr;gap:34px}.pencil{bottom:-20px;height:14px}.pencil::before{transform:scale(.78);transform-origin:right center}}
 
 /* W4 Pocket and desk */
 .ipair .stage{max-width:1080px;margin:40px auto 0;display:flex;align-items:flex-end;justify-content:center;gap:0}
