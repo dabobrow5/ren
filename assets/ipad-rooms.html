@@ -53,7 +53,7 @@ h2{font:500 clamp(32px,5vw,52px)/1.1 "Cormorant Garamond",serif;margin:14px 0 10
 .write .ln::after{content:"";position:absolute;inset:6px -6px;border-radius:8px;background:rgba(164,111,184,.22);opacity:0;transition:opacity .5s}
 .write .ln.read::after{opacity:1}
 .write .nib{position:absolute;width:10px;height:10px;border-radius:50%;background:#1d1d1f;box-shadow:0 0 0 5px rgba(29,29,31,.08);opacity:0;transition:opacity .4s;pointer-events:none}
-.write canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.write canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
 .write .hint{position:absolute;left:10%;bottom:30px;font:italic 16px Lora,serif;color:var(--ink3);transition:opacity .6s;pointer-events:none}
 .write .entry{flex:0 0 0;overflow:hidden;background:#fff;transition:flex .9s cubic-bezier(.5,0,.2,1);border-left:1px solid var(--app-line)}
 .write .entry .in{padding:28px 30px 0;min-width:320px}
@@ -229,7 +229,7 @@ h2{font:500 clamp(32px,5vw,52px)/1.1 "Cormorant Garamond",serif;margin:14px 0 10
             <span class="ln">don't know what it was yet.</span>
           </div>
           <i class="nib"></i>
-          <div class="hint">This page is yours. Write anything.</div>
+          <div class="hint"></div>
         </div>
         <div class="entry"><div class="in">
           <small>Journal · By hand</small>
@@ -319,13 +319,7 @@ let drew=false, pen=null, inkBottom=0, inkRight=0;
 tw.forEach(sp=>{sp.innerHTML=sp.textContent.split(" ").map(w=>`<i>${w}</i>`).join(" ")});
 const ctx=cv.getContext("2d");
 function sizeCanvas(){const r=page.getBoundingClientRect(),z=Z(),d=devicePixelRatio||1,w=r.width/z,h=r.height/z;cv.style.width=w+"px";cv.style.height=h+"px";cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#2b2b2e"}
-/* the visitor can write on the page with a finger, mouse or Apple Pencil; their ink stays on the page */
-cv.addEventListener("pointerdown",e=>{if(W.classList.contains("became"))return;userTouched();clear();nib.style.opacity=0;settleWriteInk();
-  if(!drew)sizeCanvas(); drew=true;hint.style.opacity=0;const r=page.getBoundingClientRect(),z=Z();pen={x:(e.clientX-r.left)/z,y:(e.clientY-r.top)/z};cv.setPointerCapture(e.pointerId);
-  later(1200,()=>bring.classList.remove("hide"))});
-cv.addEventListener("pointermove",e=>{if(!pen)return;const r=page.getBoundingClientRect(),z=Z(),x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;
-  ctx.lineWidth=e.pointerType==="pen"&&e.pressure?1.2+e.pressure*3.4:2.6;ctx.beginPath();ctx.moveTo(pen.x,pen.y);ctx.lineTo(x,y);ctx.stroke();pen={x,y};inkBottom=Math.max(inkBottom,y+4);inkRight=Math.max(inkRight,x+4)});
-["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>pen=null));
+/* The page is shown, not written on: a visitor's finger or mouse does not draw here, so the sequence plays without interruption (Dave, 22 Dec 2026). */
 function writeReset(){W.classList.remove("became");lns.forEach(l=>{l.style.setProperty("--d","0s");l.classList.remove("done","read")});$$("[data-typed] i",W).forEach(s=>s.classList.remove("shown"));
   bring.classList.add("hide");ask.className="ask";ask.querySelector("span").textContent="Keep this page alongside what it became?";keep.style.display="";nib.style.opacity=0;
   hint.style.opacity="";if(drew){ctx.clearRect(0,0,cv.width,cv.height);drew=false}inkBottom=0;inkRight=0;W.style.removeProperty("--s");cv.style.width=cv.style.height=""}
